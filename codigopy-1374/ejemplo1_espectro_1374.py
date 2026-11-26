@@ -1,0 +1,40 @@
+# =====================================================
+# EJEMPLO 1: IMAGEN ORIGINAL Y ESPECTRO DE FRECUENCIA
+# =====================================================
+import matplotlib.pyplot as plt
+from funciones_frecuencia_1374 import (
+    cargar_imagen,
+    obtener_espectro,
+    guardar_grafica
+)
+
+# 1. Cargar la imagen
+imagen = cargar_imagen()
+
+# 2. Calcular el espectro de frecuencia
+espectro = obtener_espectro(imagen)
+
+# 3. Mostrar dimensiones en consola
+print("--- EJEMPLO 1 ---")
+print("Imagen de la retina humana cargada.")
+print("cristopher lopez Nc 1374")
+print(f"Dimensiones: Alto={imagen.shape[0]}, Ancho={imagen.shape[1]}")
+
+# 4. Crear la figura con 2 subgráficas (1 fila, 2 columnas)
+figura, ejes = plt.subplots(1, 2, figsize=(12, 6))
+
+# 5. Mostrar imagen original
+ejes[0].imshow(imagen, cmap="gray")
+ejes[0].set_title("Imagen Original (Dominio Espacial) Cristopher Nc 1374")
+ejes[0].axis("off")
+
+# 6. Mostrar espectro de frecuencia
+ejes[1].imshow(espectro, cmap="gray")
+ejes[1].set_title("Espectro de Frecuencia (Dominio de Frecuencia)")
+ejes[1].axis("off")
+
+plt.tight_layout()
+# Cristopher Lopez 1374
+# 7. Guardar y mostrar
+guardar_grafica(figura, "01_imagen_y_espectro.png")
+plt.show()
